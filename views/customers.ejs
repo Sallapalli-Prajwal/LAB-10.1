@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+  <style>
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #f4f4f4; }
+  </style>
+  </head>
+<body>
+  <h1><%= title %></h1>
+  <p>Showing the most recent 10 customers.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Created</th>
+        <th>ID</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (customers && customers.length) { %>
+        <% customers.forEach(function(c){ %>
+          <tr>
+            <td><%= c.name %></td>
+            <td><%= c.email %></td>
+            <td><%= c.createdAt ? new Date(c.createdAt).toLocaleString() : '' %></td>
+            <td><%= c._id %></td>
+          </tr>
+        <% }) %>
+      <% } else { %>
+        <tr><td colspan="4">No customers found.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+
+  <p><a href="/">Back to home</a></p>
+</body>
+</html>
+
+
